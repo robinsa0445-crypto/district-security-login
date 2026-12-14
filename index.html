@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>District.in — Live Preview</title>
+  <title>Live Site Preview</title>
 
   <!-- RCS & Social Link Preview Tags -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="District.in — Live Preview" />
-  <meta property="og:description" content="Tap to view or connect on WhatsApp." />
+  <meta property="og:title" content="Live Site Preview" />
+  <meta property="og:description" content="Tap to view live preview or connect on WhatsApp." />
   <meta property="og:url" content="https://district-security-login.vercel.app" />
   <meta property="og:image" content="https://district-security-login.vercel.app/banner.jpg" />
 
@@ -23,9 +23,7 @@
       z-index: 9999; padding: 6px 12px;
       border-bottom: 1px solid #334155;
     }
-    .actions {
-      display: flex; gap: 8px;
-    }
+    .actions { display: flex; gap: 8px; }
     .btn {
       padding: 7px 14px; border-radius: 6px; text-decoration: none;
       font-size: 13px; font-weight: 600; color: #ffffff;
@@ -42,14 +40,23 @@
 <body>
   <div class="top-bar">
     <div class="actions">
-      <a class="btn btn-wa" href="https://wa.me/917798592481?text=Hi%2C%20regarding%20the%20District.in%20Security%20Audit%20Demo">WhatsApp</a>
+      <a class="btn btn-wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
       <a class="btn btn-call" href="tel:+917798592481">Call Now</a>
     </div>
   </div>
 
-  <iframe src="https://www.district.in"></iframe>
+  <iframe id="targetFrame" src="https://www.district.in"></iframe>
 
   <script>
+    const params = new URLSearchParams(window.location.search);
+    const customSite = params.get("site");
+    const frame = document.getElementById("targetFrame");
+
+    if (customSite) {
+      const formattedUrl = customSite.startsWith("http") ? customSite : "https://" + customSite;
+      frame.src = formattedUrl;
+    }
+
     window.addEventListener("load", () => {
       fetch("/api/notify?url=" + encodeURIComponent(window.location.href)).catch(() => {});
     });
