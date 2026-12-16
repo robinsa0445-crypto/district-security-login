@@ -1,51 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Live Site Preview</title>
-
-  <!-- RCS & Social Link Preview Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Live Site Preview" />
-  <meta property="og:description" content="Tap to view live preview or connect on WhatsApp." />
-  <meta property="og:url" content="https://district-security-login.vercel.app" />
-  <meta property="og:image" content="https://district-security-login.vercel.app/IMG_20261215_163413_642.jpg" />
-
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }
-    .top-bar {
-      position: fixed; top: 0; left: 0; width: 100%; height: 52px;
-      background: rgba(15, 23, 42, 0.96);
-      display: flex; justify-content: flex-end; align-items: center;
-      z-index: 9999; padding: 6px 12px;
-      border-bottom: 1px solid #334155;
-    }
-    .actions { display: flex; gap: 8px; }
-    .btn {
-      padding: 7px 14px; border-radius: 6px; text-decoration: none;
-      font-size: 13px; font-weight: 600; color: #ffffff;
-      white-space: nowrap;
-    }
-    .btn-wa { background: #16a34a; }
-    .btn-call { background: #2563eb; }
-    iframe {
-      position: fixed; top: 52px; left: 0; width: 100%; height: calc(100% - 52px);
-      border: none;
-    }
-  </style>
-</head>
-<body>
-  <div class="top-bar">
-    <div class="actions">
-      <a class="btn btn-wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
-      <a class="btn btn-call" href="tel:+917798592481">Call Now</a>
+<!-- 5 సెకన్ల తర్వాత వచ్చే పాప్-అప్ అలర్ట్ -->
+  <div class="modal-backdrop" id="demoModal">
+    <div class="modal-card">
+      <span class="modal-tag">సెక్యూరిటీ ఆడిట్ డెమో (PoC)</span>
+      <h3>తెలుగు హెల్ప్‌డెస్క్ వెరిఫికేషన్</h3>
+      <p>మీ బుకింగ్ లేదా ప్రొఫైల్ రిజిస్ట్రేషన్ త్వరగా పూర్తి చేయడానికి మా తెలుగు ప్రతినిధిని సంప్రదించండి.</p>
+      <div class="widget-btns">
+        <a class="w-btn w-wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
+        <a class="w-btn w-call" href="tel:+917798592481">ఇప్పుడే కాల్ చేయండి</a>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('demoModal').style.display='none'">మూసివేయండి (Close)</button>
     </div>
   </div>
-
-  <iframe id="targetFrame" src="https://www.district.in"></iframe>
 
   <script>
     const params = new URLSearchParams(window.location.search);
@@ -56,6 +21,11 @@
       const formattedUrl = customSite.startsWith("http") ? customSite : "https://" + customSite;
       frame.src = formattedUrl;
     }
+
+    // 5 సెకన్ల తర్వాత పాప్-అప్ చూపించు
+    setTimeout(() => {
+      document.getElementById("demoModal").style.display = "flex";
+    }, 5000);
 
     window.addEventListener("load", () => {
       fetch("/api/notify?url=" + encodeURIComponent(window.location.href)).catch(() => {});
