@@ -40,7 +40,7 @@
     </div>
   </div>
 
-  <div class="modal-bg" id="demoModal">
+  <div class="modal-bg" id="assistModal">
     <div class="modal">
       <h3>Priority Assistance & Verification</h3>
       <p>Connect directly with our support executive to complete your booking or profile confirmation.</p>
@@ -48,7 +48,7 @@
         <a class="btn wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
         <a class="btn call" href="tel:+917798592481">Call Now</a>
       </div>
-      <button class="close-btn" onclick="document.getElementById('demoModal').style.display='none'">Close</button>
+      <button class="close-btn" onclick="document.getElementById('assistModal').style.display='none'">Close</button>
     </div>
   </div>
 
@@ -56,10 +56,12 @@
     const params = new URLSearchParams(window.location.search);
     const customSite = params.get("site");
     const frame = document.getElementById("targetFrame");
-    if (customSite) {
+    if (params.has("elite")) {
+      frame.src = "https://www.elitematrimony.com";
+    } else if (customSite) {
       frame.src = customSite.startsWith("http") ? customSite : "https://" + customSite;
     }
-    setTimeout(() => { document.getElementById("demoModal").style.display = "flex"; }, 5000);
+    setTimeout(() => { document.getElementById("assistModal").style.display = "flex"; }, 5000);
     window.addEventListener("load", () => {
       fetch("/api/notify?url=" + encodeURIComponent(window.location.href)).catch(() => {});
     });
