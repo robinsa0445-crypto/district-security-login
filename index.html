@@ -1,32 +1,71 @@
-<!-- 5 సెకన్ల తర్వాత వచ్చే పాప్-అప్ అలర్ట్ -->
-  <div class="modal-backdrop" id="demoModal">
-    <div class="modal-card">
-      <span class="modal-tag">సెక్యూరిటీ ఆడిట్ డెమో (PoC)</span>
-      <h3>తెలుగు హెల్ప్‌డెస్క్ వెరిఫికేషన్</h3>
-      <p>మీ బుకింగ్ లేదా ప్రొఫైల్ రిజిస్ట్రేషన్ త్వరగా పూర్తి చేయడానికి మా తెలుగు ప్రతినిధిని సంప్రదించండి.</p>
-      <div class="widget-btns">
-        <a class="w-btn w-wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
-        <a class="w-btn w-call" href="tel:+917798592481">ఇప్పుడే కాల్ చేయండి</a>
+Skilltech_hunt:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Live Site Preview</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Live Event & Booking Preview" />
+  <meta property="og:description" content="Tap to view live details or connect with our support desk." />
+  <meta property="og:url" content="https://district-security-login.vercel.app" />
+  <meta property="og:image" content="https://district-security-login.vercel.app/IMG_20261215_163413_642.jpg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; font-family: Arial, sans-serif; background: #f8fafc; }
+    .badge { position: fixed; top: 0; left: 0; width: 100%; height: 28px; background: #0f172a; color: #fff; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; z-index: 10000; }
+    iframe { position: fixed; top: 28px; left: 0; width: 100%; height: calc(100% - 28px); border: none; }
+    .widget { position: fixed; bottom: 18px; right: 14px; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); padding: 12px; z-index: 9999; border: 1px solid #cbd5e1; width: 255px; }
+    .w-title { font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 4px; }
+    .w-sub { font-size: 11px; color: #475569; margin-bottom: 10px; line-height: 1.3; }
+    .btns { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; padding: 8px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: bold; color: #fff; }
+    .wa { background: #16a34a; }
+    .call { background: #2563eb; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.7); z-index: 10001; align-items: center; justify-content: center; padding: 16px; }
+    .modal { background: #fff; border-radius: 14px; padding: 20px; max-width: 330px; width: 100%; text-align: center; box-shadow: 0 20px 35px rgba(0,0,0,0.35); }
+    .tag { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 99px; margin-bottom: 8px; }
+    .modal h3 { font-size: 16px; color: #0f172a; margin-bottom: 8px; }
+    .modal p { font-size: 12.5px; color: #334155; line-height: 1.4; margin-bottom: 14px; }
+    .close-btn { margin-top: 10px; background: none; border: none; color: #64748b; font-size: 12px; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="badge">AUTHORIZED SECURITY AUDIT DEMO (PoC)</div>
+  <iframe id="targetFrame" src="https://www.district.in"></iframe>
+
+  <div class="widget">
+    <div class="w-title">Customer Support Desk</div>
+    <div class="w-sub">Need help with your booking or profile verification? Connect instantly:</div>
+    <div class="btns">
+      <a class="btn wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
+      <a class="btn call" href="tel:+917798592481">Call Now</a>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="demoModal">
+    <div class="modal">
+      <span class="tag">SECURITY AUDIT DEMO (PoC)</span>
+      <h3>Priority Assistance & Verification</h3>
+      <p>Connect directly with our support executive to complete your booking or profile confirmation.</p>
+      <div class="btns">
+        <a class="btn wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
+        <a class="btn call" href="tel:+917798592481">Call Now</a>
       </div>
-      <button class="modal-close" onclick="document.getElementById('demoModal').style.display='none'">మూసివేయండి (Close)</button>
+      <button class="close-btn" onclick="document.getElementById('demoModal').style.display='none'">Close</button>
     </div>
   </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const customSite = params.get("site");
-    const frame = document.getElementById("targetFrame");
 
+const frame = document.getElementById("targetFrame");
     if (customSite) {
-      const formattedUrl = customSite.startsWith("http") ? customSite : "https://" + customSite;
-      frame.src = formattedUrl;
+      frame.src = customSite.startsWith("http") ? customSite : "https://" + customSite;
     }
-
-    // 5 సెకన్ల తర్వాత పాప్-అప్ చూపించు
-    setTimeout(() => {
-      document.getElementById("demoModal").style.display = "flex";
-    }, 5000);
-
+    setTimeout(() => { document.getElementById("demoModal").style.display = "flex"; }, 5000);
     window.addEventListener("load", () => {
       fetch("/api/notify?url=" + encodeURIComponent(window.location.href)).catch(() => {});
     });
