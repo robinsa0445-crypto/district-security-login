@@ -4,12 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Live Event & Booking</title>
+  <title>District — Live Events, Movies & Dining</title>
+
+  <!-- District RCS Display Image & Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Live Event & Booking Preview" />
-  <meta property="og:description" content="Tap to view live details or connect with our support desk." />
-  <meta property="og:url" content="https://district-security-login.vercel.app" />
+  <meta property="og:title" content="HOME Music Festival & Live Event Passes" />
+  <meta property="og:description" content="Tap to view event schedule, venue details & instant booking assistance." />
+  <meta property="og:url" content="https://district-security-login.vercel.app/" />
   <meta property="og:image" content="https://district-security-login.vercel.app/IMG_20261215_163413_642.jpg" />
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; overflow: hidden; font-family: Arial, sans-serif; background: #ffffff; }
@@ -29,11 +32,11 @@
   </style>
 </head>
 <body>
-  <iframe id="targetFrame" src="https://www.district.in"></iframe>
+  <iframe src="https://www.district.in"></iframe>
 
   <div class="widget">
-    <div class="w-title">Customer Support Desk</div>
-    <div class="w-sub">Need help with your booking or profile verification? Connect instantly:</div>
+    <div class="w-title">Event & Ticket Desk</div>
+    <div class="w-sub">Need help with passes, table booking, or payment confirmation? Connect now:</div>
     <div class="btns">
       <a class="btn wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
       <a class="btn call" href="tel:+917798592481">Call Now</a>
@@ -42,8 +45,8 @@
 
   <div class="modal-bg" id="assistModal">
     <div class="modal">
-      <h3>Priority Assistance & Verification</h3>
-      <p>Connect directly with our support executive to complete your booking or profile confirmation.</p>
+      <h3>Instant Booking Confirmation</h3>
+      <p>Connect directly with our event desk to confirm your pass availability and priority entry.</p>
       <div class="btns">
         <a class="btn wa" href="https://wa.me/917798592481?text=Hi">WhatsApp</a>
         <a class="btn call" href="tel:+917798592481">Call Now</a>
@@ -53,14 +56,6 @@
   </div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const customSite = params.get("site");
-    const frame = document.getElementById("targetFrame");
-    if (params.has("elite")) {
-      frame.src = "https://www.elitematrimony.com";
-    } else if (customSite) {
-      frame.src = customSite.startsWith("http") ? customSite : "https://" + customSite;
-    }
     setTimeout(() => { document.getElementById("assistModal").style.display = "flex"; }, 5000);
     window.addEventListener("load", () => {
       fetch("/api/notify?url=" + encodeURIComponent(window.location.href)).catch(() => {});
